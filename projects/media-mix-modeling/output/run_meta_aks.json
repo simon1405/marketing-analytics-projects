@@ -1,0 +1,31 @@
+{
+  "mode": "full",
+  "tag": "aks",
+  "knots": null,
+  "enable_aks": true,
+  "n_chains": 4,
+  "n_adapt": 1000,
+  "n_burnin": 1000,
+  "n_keep": 1000,
+  "elapsed_min": 8.93,
+  "p_mean": 0.4,
+  "p_sd": 0.2,
+  "roi_prior_mean_kpi_per_dollar": 107.0512783225184,
+  "roi_prior_sd_kpi_per_dollar": 106.08061338599443,
+  "roi_prior_mu": 4.331267948268567,
+  "roi_prior_sigma": 0.8270912985338157,
+  "channels": [
+    "Channel0",
+    "Channel1",
+    "Channel2",
+    "Channel3"
+  ],
+  "controls": [
+    "competitor_activity_score_control",
+    "sentiment_score_control"
+  ],
+  "n_geos": 20,
+  "n_weeks": 156,
+  "total_spend": 121740698.0734633,
+  "total_kpi": 32581243381.6
+}

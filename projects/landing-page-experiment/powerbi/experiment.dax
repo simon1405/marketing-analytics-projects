@@ -1,0 +1,29 @@
+// Add each definition as a separate Power BI measure on the ArmCounts table.
+
+Conversion Rate =
+DIVIDE(SUM(ArmCounts[conversions]), SUM(ArmCounts[users]))
+
+Control Rate =
+CALCULATE([Conversion Rate], ArmCounts[arm] = "control")
+
+Treatment Rate =
+CALCULATE([Conversion Rate], ArmCounts[arm] = "treatment")
+
+Relative Lift =
+DIVIDE([Treatment Rate] - [Control Rate], [Control Rate])
+
+Log Rate Ratio SE =
+VAR ControlUsers = CALCULATE(SUM(ArmCounts[users]), ArmCounts[arm] = "control")
+VAR NewUsers = CALCULATE(SUM(ArmCounts[users]), ArmCounts[arm] = "treatment")
+RETURN
+    IF([Control Rate] > 0 && [Treatment Rate] > 0,
+        SQRT(DIVIDE(1 - [Control Rate], ControlUsers * [Control Rate])
+           + DIVIDE(1 - [Treatment Rate], NewUsers * [Treatment Rate])))
+
+Lift Lower 95% =
+VAR SELog = [Log Rate Ratio SE]
+RETURN IF(NOT ISBLANK(SELog), EXP(LN(1 + [Relative Lift]) - 1.959964 * SELog) - 1)
+
+Lift Upper 95% =
+VAR SELog = [Log Rate Ratio SE]
+RETURN IF(NOT ISBLANK(SELog), EXP(LN(1 + [Relative Lift]) + 1.959964 * SELog) - 1)

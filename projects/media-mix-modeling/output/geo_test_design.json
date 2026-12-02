@@ -1,0 +1,132 @@
+{
+  "assignment": {
+    "matched pairs": {
+      "null_mean_pct": 0.26234323664928816,
+      "null_sd_pct": 5.360716443812234,
+      "mde_pct": 15.018503952234598,
+      "p05": -8.252931838073351,
+      "p95": 9.548642929945213
+    },
+    "simple random": {
+      "null_mean_pct": 0.1908453441138305,
+      "null_sd_pct": 5.583040601069005,
+      "mde_pct": 15.641364025031798,
+      "p05": -8.438164083932552,
+      "p95": 9.625735101766008
+    }
+  },
+  "chosen_assignment": "matched pairs",
+  "mde_by_test_length_pct": {
+    "4": 18.9821984175047,
+    "6": 16.348218554474997,
+    "8": 15.110357259895071,
+    "10": 14.590952153660314,
+    "12": 13.61777659042025,
+    "16": 13.28245268392003
+  },
+  "pairs": [
+    {
+      "a": "Geo0",
+      "b": "Geo17",
+      "distance": 0.6640578282952025
+    },
+    {
+      "a": "Geo1",
+      "b": "Geo14",
+      "distance": 0.648626777539177
+    },
+    {
+      "a": "Geo10",
+      "b": "Geo2",
+      "distance": 0.5548908764198884
+    },
+    {
+      "a": "Geo11",
+      "b": "Geo6",
+      "distance": 1.8890559469567816
+    },
+    {
+      "a": "Geo12",
+      "b": "Geo9",
+      "distance": 1.099648423991136
+    },
+    {
+      "a": "Geo13",
+      "b": "Geo8",
+      "distance": 2.6621733619871377
+    },
+    {
+      "a": "Geo15",
+      "b": "Geo18",
+      "distance": 0.9120020203824523
+    },
+    {
+      "a": "Geo16",
+      "b": "Geo19",
+      "distance": 1.208840148907823
+    },
+    {
+      "a": "Geo3",
+      "b": "Geo4",
+      "distance": 2.287922784982045
+    },
+    {
+      "a": "Geo5",
+      "b": "Geo7",
+      "distance": 1.5000814312977961
+    }
+  ],
+  "channel_power": [
+    {
+      "channel": "Channel0",
+      "effect_pct": 7.769495664302396,
+      "mde8_pct": 15.110357259895071,
+      "effect_over_mde": 0.5141834524934554,
+      "half_life_wks": 1.0,
+      "detectable": false
+    },
+    {
+      "channel": "Channel1",
+      "effect_pct": 4.706557864208643,
+      "mde8_pct": 15.110357259895071,
+      "effect_over_mde": 0.3114789268881473,
+      "half_life_wks": 1.2,
+      "detectable": false
+    },
+    {
+      "channel": "Channel2",
+      "effect_pct": 5.852327195112457,
+      "mde8_pct": 15.110357259895071,
+      "effect_over_mde": 0.38730568010098104,
+      "half_life_wks": 0.4,
+      "detectable": false
+    },
+    {
+      "channel": "Channel3",
+      "effect_pct": 7.6248486417101935,
+      "mde8_pct": 15.110357259895071,
+      "effect_over_mde": 0.5046107455015356,
+      "half_life_wks": 4.6,
+      "detectable": false
+    }
+  ],
+  "weekly_spend": {
+    "Channel0": 172322.10176641025,
+    "Channel1": 177235.5456459231,
+    "Channel2": 173877.6351910769,
+    "Channel3": 237240.61801948724
+  },
+  "weekly_incremental": {
+    "Channel0": 16168275.044173803,
+    "Channel1": 9794319.393146494,
+    "Channel2": 12178658.670706948,
+    "Channel3": 15867265.436003624
+  },
+  "params": {
+    "pre_weeks": 8,
+    "n_permutations": 4000,
+    "power": 0.8,
+    "alpha": 0.05,
+    "z_sum": 2.8015852189999997
+  }
+}

@@ -1,0 +1,6 @@
+channel,First touch,Last touch,Linear,Time decay,Position based,Markov (order 1),Shapley
+Facebook,5908.0,6052.0,5957.8,5990.2,5968.9,5948.1,5597.9
+Instagram,2634.0,2555.0,2570.1,2564.8,2587.9,3495.8,3043.8
+Online Display,2271.0,2246.0,2234.8,2240.9,2251.1,2238.3,2267.7
+Online Video,3803.0,3992.0,3937.4,3970.6,3909.3,3367.9,3737.2
+Paid Search,4997.0,4768.0,4912.9,4846.5,4895.8,4562.9,4966.3

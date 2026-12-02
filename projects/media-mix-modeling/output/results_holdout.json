@@ -1,0 +1,97 @@
+{
+  "max_rhat": 1.027823798776779,
+  "accuracy": {
+    "MAPE_geo_All Data": 0.06085395995273666,
+    "MAPE_geo_Test": 0.24624646249557713,
+    "MAPE_geo_Train": 0.04400009608520569,
+    "MAPE_national_All Data": 0.044658486270769855,
+    "MAPE_national_Test": 0.22417797873920428,
+    "MAPE_national_Train": 0.02833853241000309,
+    "R_Squared_geo_All Data": 0.9725253829637416,
+    "R_Squared_geo_Test": 0.769600073529933,
+    "R_Squared_geo_Train": 0.9904504000546758,
+    "R_Squared_national_All Data": 0.5837478703043777,
+    "R_Squared_national_Test": -5.268621900384848,
+    "R_Squared_national_Train": 0.8920793947200889,
+    "wMAPE_geo_All Data": 0.053249743552068754,
+    "wMAPE_geo_Test": 0.21335683993956303,
+    "wMAPE_geo_Train": 0.03847787168551786,
+    "wMAPE_national_All Data": 0.044025465023009684,
+    "wMAPE_national_Test": 0.21335683993956295,
+    "wMAPE_national_Train": 0.028402538683752247
+  },
+  "ytd": {
+    "All Channels": {
+      "contrib_pct": 26.793528325716913,
+      "cpik_per_1k": 13.884232656116604,
+      "mroi": null
+    },
+    "Channel0": {
+      "contrib_pct": 8.096462298339546,
+      "cpik_per_1k": 10.614389515319901,
+      "mroi": 54.22314034253585
+    },
+    "Channel1": {
+      "contrib_pct": 4.760444827329932,
+      "cpik_per_1k": 19.641112815094665,
+      "mroi": 31.699065502991726
+    },
+    "Channel2": {
+      "contrib_pct": 5.875450083899201,
+      "cpik_per_1k": 14.674301879235237,
+      "mroi": 36.672140359403016
+    },
+    "Channel3": {
+      "contrib_pct": 8.061171116148238,
+      "cpik_per_1k": 15.923199929542001,
+      "mroi": 38.548192754712595
+    }
+  },
+  "comparison": {
+    "Channel0": {
+      "full": 11.038928142678415,
+      "holdout": 10.614389515319901,
+      "pct_change": -3.8458319673010055
+    },
+    "Channel1": {
+      "full": 19.84478523329968,
+      "holdout": 19.641112815094665,
+      "pct_change": -1.0263271474626579
+    },
+    "Channel2": {
+      "full": 14.708654300089993,
+      "holdout": 14.674301879235237,
+      "pct_change": -0.23355243895116784
+    },
+    "Channel3": {
+      "full": 16.799319235487168,
+      "holdout": 15.923199929542001,
+      "pct_change": -5.215207197768102
+    },
+    "All Channels": {
+      "full": 14.334210222735873,
+      "holdout": 13.884232656116604,
+      "pct_change": -3.139186321584342
+    }
+  },
+  "rank_full": [
+    "Channel0",
+    "Channel2",
+    "Channel3",
+    "Channel1"
+  ],
+  "rank_holdout": [
+    "Channel0",
+    "Channel2",
+    "Channel3",
+    "Channel1"
+  ],
+  "holdout_weeks": {
+    "n": 13,
+    "mean_signed_err_pct": 18.292712639949208,
+    "mean_abs_err_pct": 22.41779787392043,
+    "total_actual": 2752108828.7,
+    "total_expected": 3215710419.1197414,
+    "total_err_pct": 16.845321870455642
+  }
+}

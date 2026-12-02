@@ -1,0 +1,55 @@
+{
+  "rows": 294478,
+  "uniqueUsers": 290584,
+  "dateMin": "2017-01-02",
+  "dateMax": "2017-01-24",
+  "misroutedRows": 3893,
+  "duplicateUsers": 3894,
+  "droppedDupRows": 3895,
+  "controlN": 143293,
+  "controlX": 17220,
+  "treatmentN": 143397,
+  "treatmentX": 17025,
+  "srm": {
+    "ChiSquare": 0.037727161742648854,
+    "Df": 1,
+    "PValue": 0.8459920267710633,
+    "Verdict": "OK"
+  },
+  "test": {
+    "ControlRate": 0.12017335110577627,
+    "TreatmentRate": 0.11872633318688676,
+    "AbsDiff": -0.001447017918889515,
+    "AbsLow": -0.0038213475624272117,
+    "AbsHigh": 0.0009273117246481818,
+    "RelLift": -0.012041088191140248,
+    "RelLow": -0.03148547575655014,
+    "RelHigh": 0.007793674736052969,
+    "Z": -1.1944850812796501,
+    "PValue": 0.23228828889954412,
+    "ObservedMDE": 0.02824155391094849
+  },
+  "verdict": "INCONCLUSIVE - interval includes zero; retain the existing page",
+  "crossTab": [
+    {
+      "conv": 234,
+      "n": 1928,
+      "cell": "control|new_page"
+    },
+    {
+      "conv": 17489,
+      "n": 145274,
+      "cell": "control|old_page"
+    },
+    {
+      "conv": 17264,
+      "n": 145311,
+      "cell": "treatment|new_page"
+    },
+    {
+      "conv": 250,
+      "n": 1965,
+      "cell": "treatment|old_page"
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "estimators": {
+    "per-capita DiD": 15.40471543443564,
+    "pop-weighted ratio": 15.999617626714453,
+    "scaled control": 15.943838086814596,
+    "within-pair ratio": 15.61609768613896
+  },
+  "best_estimator": "per-capita DiD",
+  "mde_by_length_pct": {
+    "4": 18.582801078680315,
+    "6": 16.648702845756173,
+    "8": 15.294408835765545,
+    "10": 14.452049609462577,
+    "12": 13.917419751282548,
+    "16": 13.254422602202435,
+    "20": 12.61975304713396,
+    "26": 12.231113124950802
+  },
+  "scenarios": [
+    {
+      "scenario": "All paid dark",
+      "effect_pct": 25.95322936533369,
+      "min_weeks": 4,
+      "mde_8wk": 15.294408835765545,
+      "ratio_8wk": 1.6969096121350433
+    },
+    {
+      "scenario": "All paid -50%",
+      "effect_pct": 12.976614682666845,
+      "min_weeks": 20,
+      "mde_8wk": 15.294408835765545,
+      "ratio_8wk": 0.8484548060675217
+    },
+    {
+      "scenario": "Channel0 dark",
+      "effect_pct": 7.769495664302396,
+      "min_weeks": null,
+      "mde_8wk": 15.294408835765545,
+      "ratio_8wk": 0.5079958138776602
+    },
+    {
+      "scenario": "Channel1 dark",
+      "effect_pct": 4.706557864208643,
+      "min_weeks": null,
+      "mde_8wk": 15.294408835765545,
+      "ratio_8wk": 0.307730616773006
+    },
+    {
+      "scenario": "Channel2 dark",
+      "effect_pct": 5.852327195112457,
+      "min_weeks": null,
+      "mde_8wk": 15.294408835765545,
+      "ratio_8wk": 0.3826448774814332
+    },
+    {
+      "scenario": "Channel3 dark",
+      "effect_pct": 7.6248486417101935,
+      "min_weeks": null,
+      "mde_8wk": 15.294408835765545,
+      "ratio_8wk": 0.49853830400294386
+    }
+  ]
+}

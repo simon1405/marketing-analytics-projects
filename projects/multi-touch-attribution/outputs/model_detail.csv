@@ -1,0 +1,6 @@
+channel,touchpoints,journeys_reached,conversions_in_reach,removal_effect_order1,removal_effect_order2,markov_order1_conversions,markov_order2_conversions,shapley_conversions,shapley_revenue,markov_ci_low,markov_ci_high,shapley_ci_low,shapley_ci_high
+Facebook,199312,94074,8431,0.4291,0.4306,5948.1,5894.6,5597.9,34951.25,5836.9,6064.6,5479.6,5731.4
+Instagram,85281,53495,5418,0.2522,0.2735,3495.8,3744.2,3043.8,19034.62,3417.1,3589.1,2962.3,3134.6
+Online Display,74677,44457,3115,0.1615,0.1595,2238.3,2183.6,2267.7,14095.42,2169.3,2304.4,2181.1,2341.8
+Online Video,131768,44447,4630,0.243,0.2383,3367.9,3261.9,3737.2,23484.46,3274.4,3463.4,3629.5,3850.9
+Paid Search,158962,92132,6385,0.3292,0.3308,4562.9,4528.7,4966.3,30963.25,4459.4,4661.4,4850.9,5101.6

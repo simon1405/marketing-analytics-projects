@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Landing page experiment | Conversion readout</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap">
+<style>
+/* Layout: single column of stacked panels; summary first, evidence below. */
+:root{
+  --plane:#f9f9f7; --surface:#fcfcfb;
+  --ink:#0b0b0b; --ink-2:#52514e; --muted:#898781;
+  --grid:#e1e0d9; --axis:#c3c2b7; --ring:rgba(11,11,11,0.10);
+  --accent:#2a78d6; --accent-soft:#cde2fb;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+  --good-ink:#006300;
+  --sans:'Inter',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,'SFMono-Regular',Consolas,monospace;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --plane:#0d0d0d; --surface:#1a1a19;
+  --ink:#f0efec; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
+  --accent:#3987e5; --accent-soft:#184f95;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+  --good-ink:#0ca30c;
+  color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --plane:#0d0d0d; --surface:#1a1a19;
+  --ink:#f0efec; --ink-2:#c3c2b7; --muted:#898781;
+  --grid:#2c2c2a; --axis:#383835; --ring:rgba(255,255,255,0.10);
+  --accent:#3987e5; --accent-soft:#184f95;
+  --good:#0ca30c; --warning:#fab219; --critical:#d03b3b;
+  --good-ink:#0ca30c;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{background:var(--plane);color:var(--ink);font-family:var(--sans);margin:0;line-height:1.5}
+.wrap{max-width:980px;margin:0 auto;
+  padding-left:max(16px,env(safe-area-inset-left,0px));
+  padding-right:max(16px,env(safe-area-inset-right,0px));
+  padding-block:32px 56px}
+h1{font-size:1.6rem;font-weight:700;letter-spacing:-0.02em;margin:0 0 6px;text-wrap:balance}
+h2{font-size:.78rem;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:0 0 14px}
+p{margin:0 0 10px;color:var(--ink-2);max-width:68ch}
+.sub{color:var(--ink-2);font-size:.95rem;margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:26px}
+.chip{font-family:var(--mono);font-size:.7rem;color:var(--ink-2);background:var(--surface);
+  border:1px solid var(--ring);border-radius:4px;padding:3px 8px}
+.verdict{display:flex;gap:14px;align-items:flex-start;background:var(--surface);
+  border:1px solid var(--ring);border-left:4px solid var(--critical);
+  border-radius:6px;padding:18px 20px;margin-bottom:26px}
+.verdict .mark{color:var(--critical);font-size:1.3rem;line-height:1.2;font-weight:700}
+.verdict h3{margin:0 0 4px;font-size:1.08rem;font-weight:600;color:var(--ink)}
+.verdict p{margin:0;font-size:.92rem}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:30px}
+.tile{background:var(--surface);border:1px solid var(--ring);border-radius:6px;padding:14px 16px}
+.tile .k{font-size:.72rem;color:var(--muted);letter-spacing:.04em;margin-bottom:6px}
+.tile .v{font-family:var(--mono);font-size:1.35rem;font-weight:500;letter-spacing:-0.02em;color:var(--ink)}
+.tile .n{font-size:.72rem;color:var(--muted);margin-top:4px}
+.v.neg{color:var(--critical)}
+section{background:var(--surface);border:1px solid var(--ring);border-radius:6px;
+  padding:22px;margin-bottom:18px}
+.figwrap{overflow-x:auto}
+svg{display:block;max-width:100%;height:auto;min-width:520px}
+.cap{font-size:.84rem;color:var(--ink-2);margin-top:12px;max-width:72ch}
+table{width:100%;border-collapse:collapse;font-size:.86rem}
+th,td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--grid)}
+th:first-child,td:first-child{text-align:left}
+th{font-size:.72rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:600}
+td{font-family:var(--mono);font-variant-numeric:tabular-nums;color:var(--ink)}
+td.lbl{font-family:var(--sans);color:var(--ink-2)}
+tr.bad td{background:color-mix(in srgb,var(--critical) 9%,transparent)}
+.tag{font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.04em;
+  padding:2px 7px;border-radius:3px;white-space:nowrap}
+.tag.ok{color:var(--good-ink);background:color-mix(in srgb,var(--good) 14%,transparent)}
+.tag.bad{color:var(--critical);background:color-mix(in srgb,var(--critical) 14%,transparent)}
+.pwr{display:grid;gap:14px;margin-top:6px}
+.pwr-row{display:grid;grid-template-columns:76px 1fr 232px;gap:14px;align-items:center}
+.pwr-lab{font-family:var(--mono);font-size:.8rem;color:var(--ink-2)}
+.track{position:relative;height:22px;background:color-mix(in srgb,var(--grid) 50%,transparent);
+  border-radius:4px;border:1px solid var(--ring)}
+.fill{position:absolute;inset-block:0;left:0;border-radius:3px;min-width:3px}
+.fill.f-good{background:var(--good)}
+.fill.f-warn{background:var(--warning)}
+.fill.f-crit{background:var(--critical)}
+.pwr-val{font-family:var(--mono);font-size:.76rem;color:var(--ink-2);
+  font-variant-numeric:tabular-nums}
+.pwr-val b{color:var(--ink);font-weight:700}
+.pwr-legend{display:flex;gap:16px;flex-wrap:wrap;font-size:.76rem;color:var(--muted);margin-top:12px}
+.swatch{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.method{font-family:var(--mono);font-size:.76rem;color:var(--ink-2);background:var(--plane);
+  border:1px solid var(--ring);border-radius:5px;padding:14px 16px;margin-top:14px;
+  white-space:pre-wrap;overflow-x:auto}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
+.note{font-size:.8rem;color:var(--muted);margin-top:14px}
+a{color:var(--accent)}
+@media (max-width:520px){
+  .pwr-row{grid-template-columns:1fr;gap:4px}
+  svg{min-width:460px}
+}
+</style></head><body>
+
+<div class="wrap">
+
+  <h1>Landing Page Readout</h1>
+  <div class="sub">E-commerce A/B test — new landing page against the existing one.</div>
+  <div class="chips">
+    <span class="chip">294,478 rows</span>
+    <span class="chip">2017-01-02 → 2017-01-24</span>
+    <span class="chip">2 arms</span>
+    <span class="chip">286,690 users analysed</span>
+    <span class="chip">primary metric: conversion</span>
+  </div>
+
+  <div class="verdict">
+    <div class="mark">✕</div>
+    <div>
+      <h3>Do not ship the new page</h3>
+      <p>The estimated change in conversion was −1.20%. The 95% interval spans −3.15% to +0.78%, so keeping the existing page is the better-supported decision.</p>
+    </div>
+  </div>
+
+  <div class="tiles">
+    <div class="tile"><div class="k">Old page</div><div class="v">12.017%</div><div class="n">17,220 / 143,293</div></div>
+    <div class="tile"><div class="k">New page</div><div class="v">11.873%</div><div class="n">17,025 / 143,397</div></div>
+    <div class="tile"><div class="k">Relative lift</div><div class="v neg">−1.20%</div><div class="n">95% CI −3.15% … +0.78%</div></div>
+    <div class="tile"><div class="k">p-value</div><div class="v">0.2323</div><div class="n">z = −1.1945</div></div>
+    <div class="tile"><div class="k">Sample ratio</div><div class="v">OK</div><div class="n">χ² 0.038, p 0.846</div></div>
+  </div>
+
+  <section>
+    <h2>Relative lift, with 95% confidence interval</h2>
+    <div class="figwrap">
+      <svg viewBox="0 0 740 172" role="img" aria-label="Relative lift in conversion rate is −1.20 percent, with a 95 percent confidence interval from −3.15 percent to +0.78 percent, which crosses zero.">
+        <!-- gridlines -->
+        <line x1="60"   y1="44" x2="60"   y2="106" stroke="var(--grid)" stroke-width="1"/>
+        <line x1="163.3" y1="44" x2="163.3" y2="106" stroke="var(--grid)" stroke-width="1"/>
+        <line x1="266.7" y1="44" x2="266.7" y2="106" stroke="var(--grid)" stroke-width="1"/>
+        <line x1="370"  y1="44" x2="370"  y2="106" stroke="var(--grid)" stroke-width="1"/>
+        <line x1="576.7" y1="44" x2="576.7" y2="106" stroke="var(--grid)" stroke-width="1"/>
+        <line x1="680"  y1="44" x2="680"  y2="106" stroke="var(--grid)" stroke-width="1"/>
+        <!-- zero reference -->
+        <line x1="473.3" y1="34" x2="473.3" y2="114" stroke="var(--axis)" stroke-width="2"/>
+        <text x="473.3" y="28" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" font-weight="600" fill="var(--ink-2)">no effect</text>
+        <!-- interval -->
+        <rect x="147.8" y="72" width="406.1" height="12" rx="4" fill="var(--accent-soft)"/>
+        <rect x="147.8" y="72" width="3" height="12" rx="1.5" fill="var(--accent)"/>
+        <rect x="550.9" y="72" width="3" height="12" rx="1.5" fill="var(--accent)"/>
+        <!-- point estimate -->
+        <circle cx="349.3" cy="78" r="8" fill="var(--surface)"/>
+        <circle cx="349.3" cy="78" r="6" fill="var(--accent)"/>
+        <!-- end labels -->
+        <text x="147.8" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="var(--ink-2)">−3.15%</text>
+        <text x="553.9" y="62" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11.5" fill="var(--ink-2)">+0.78%</text>
+        <text x="349.3" y="104" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="12.5" font-weight="700" fill="var(--ink)">−1.20%</text>
+        <!-- axis -->
+        <line x1="60" y1="118" x2="680" y2="118" stroke="var(--axis)" stroke-width="1"/>
+        <text x="60"   y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--muted)">−4%</text>
+        <text x="163.3" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--muted)">−3%</text>
+        <text x="266.7" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--muted)">−2%</text>
+        <text x="370"  y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--muted)">−1%</text>
+        <text x="473.3" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" font-weight="700" fill="var(--ink-2)">0</text>
+        <text x="576.7" y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--muted)">+1%</text>
+        <text x="680"  y="136" text-anchor="middle" font-family="JetBrains Mono,monospace" font-size="11" fill="var(--muted)">+2%</text>
+        <text x="370" y="162" text-anchor="middle" font-family="Inter,sans-serif" font-size="11.5" fill="var(--muted)">relative change in conversion rate, new page vs old page</text>
+      </svg>
+    </div>
+    <p class="cap">Across eligible users, the estimate is compatible with a small improvement or a larger decline.</p>
+  </section>
+
+  <section>
+    <h2>Was the test big enough?</h2>
+    <p>At 80% power, the approximate minimum detectable relative lift was <strong>2.82%</strong>. The traffic required for a follow-up depends on the smallest gain worth shipping.</p>
+    <div class="pwr">
+      <div class="pwr-row">
+        <div class="pwr-lab">5% MDE</div>
+        <div class="track"><div class="fill f-good" style="width:100%"></div></div>
+        <div class="pwr-val">✔ covered — needs <b>45,971</b>/arm</div>
+      </div>
+      <div class="pwr-row">
+        <div class="pwr-lab">2% MDE</div>
+        <div class="track"><div class="fill f-warn" style="width:49.9%"></div></div>
+        <div class="pwr-val">half way — needs <b>287,321</b>/arm</div>
+      </div>
+      <div class="pwr-row">
+        <div class="pwr-lab">1% MDE</div>
+        <div class="track"><div class="fill f-crit" style="width:12.5%"></div></div>
+        <div class="pwr-val">✕ far short — needs <b>1,149,282</b>/arm</div>
+      </div>
+    </div>
+    <div class="pwr-legend">
+      <span><span class="swatch" style="background:var(--good)"></span>sample sufficient</span>
+      <span><span class="swatch" style="background:var(--warning)"></span>partially powered</span>
+      <span><span class="swatch" style="background:var(--critical)"></span>far short</span>
+    </div>
+    <p class="cap">Bars compare available control traffic with the required users per arm. Testing for a 1% relative lift at this baseline would require roughly eight times the traffic.</p>
+  </section>
+
+  <section>
+    <h2>Data quality — 3,893 rows were misrouted</h2>
+    <p>Assignment and the page actually served disagree on 1.32% of rows. Users marked
+    <em>treatment</em> saw the old page and vice versa. Those rows were dropped before analysis.</p>
+    <table>
+      <thead>
+        <tr><th>Assigned group</th><th>Page served</th><th>Rows</th><th>Conversions</th><th>Rate</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td class="lbl">control</td><td class="lbl">old_page</td><td>145,274</td><td>17,489</td><td>12.039%</td><td><span class="tag ok">aligned</span></td></tr>
+        <tr><td class="lbl">treatment</td><td class="lbl">new_page</td><td>145,311</td><td>17,264</td><td>11.881%</td><td><span class="tag ok">aligned</span></td></tr>
+        <tr class="bad"><td class="lbl">control</td><td class="lbl">new_page</td><td>1,928</td><td>234</td><td>12.137%</td><td><span class="tag bad">misrouted</span></td></tr>
+        <tr class="bad"><td class="lbl">treatment</td><td class="lbl">old_page</td><td>1,965</td><td>250</td><td>12.723%</td><td><span class="tag bad">misrouted</span></td></tr>
+      </tbody>
+    </table>
+    <p class="cap">The two mismatched groups have higher observed rates than the aligned groups. Their small sample sizes and ambiguous exposure make the underlying cause uncertain.</p>
+  </section>
+
+  <div class="grid2">
+    <section>
+      <h2>Duplicate users</h2>
+      <p>3,894 user IDs appear more than once in the raw file. After excluding mismatched exposures, removing every repeated ID excludes a further 3,895 aligned rows.</p>
+      <p class="cap">The conversion comparison applies to users with one aligned exposure. Post-assignment exclusions can introduce selection bias.</p>
+    </section>
+    <section>
+      <h2>Sample ratio check</h2>
+      <p>Observed split <strong>49.982% / 50.018%</strong> against an expected 50/50.
+      χ² = 0.038 on 1 df, p = 0.846.</p>
+      <p class="cap">The counts are consistent with equal allocation among retained users. This check addresses group size only.</p>
+    </section>
+  </div>
+
+  <section>
+    <h2>Method</h2>
+    <div class="method">population    users with an aligned group/landing_page pair, deduplicated
+metric        conversion, per assigned user (binary)
+test          two-proportion z-test, pooled standard error
+interval      delta method on the log of the rate ratio
+power         80%, two-sided alpha 0.05, no multiplicity correction (one comparison)
+
+  pooled p    = (x0 + x1) / (n0 + n1)
+  SE          = sqrt( p(1-p) * (1/n0 + 1/n1) )
+  z           = (p1 - p0) / SE
+  SE_log      = sqrt( (1-p1)/(n1*p1) + (1-p0)/(n0*p0) )
+  CI          = exp( ln(p1/p0) +/- 1.96 * SE_log ) - 1</div>
+    <p class="note">No multiplicity correction is applied because there are two arms and one
+    primary metric, so there is exactly one comparison. A multi-variant test needs one —
+    otherwise the chance of a false winner climbs with every arm.</p>
+    <p class="note">Source: public Udacity e-commerce landing page experiment, 294,478 rows,
+    retrieved from a
+    <a href="https://raw.githubusercontent.com/beery4010/Analyze-AB-Test-Results/c5f321de37402c2425d33c72b840af53e9e6990d/ab_data.csv">public GitHub mirror</a>.
+    Columns: user_id, timestamp, group, landing_page, converted.</p>
+  </section>
+
+</div>
+</body></html>

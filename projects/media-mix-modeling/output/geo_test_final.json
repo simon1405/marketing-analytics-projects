@@ -1,0 +1,92 @@
+{
+  "treatment_geos": [
+    "Geo1",
+    "Geo10",
+    "Geo12",
+    "Geo16",
+    "Geo17",
+    "Geo18",
+    "Geo3",
+    "Geo6",
+    "Geo7",
+    "Geo8"
+  ],
+  "control_geos": [
+    "Geo0",
+    "Geo11",
+    "Geo13",
+    "Geo14",
+    "Geo15",
+    "Geo19",
+    "Geo2",
+    "Geo4",
+    "Geo5",
+    "Geo9"
+  ],
+  "treatment_pop_share": 0.500038986560973,
+  "treatment_conv_share": 0.4920078512305318,
+  "treatment_spend_share": 0.5005300249618095,
+  "pre_period_gap_pct": 0.4976156207421756,
+  "pre_period_corr": 0.6493417967872408,
+  "options": [
+    {
+      "dark_weeks": 8,
+      "measure_weeks": 5,
+      "mde_pct": 17.615751962218244,
+      "attenuation": 0.10963656461878553,
+      "effect_pct": 23.10780645695512,
+      "power_ratio": 1.3117695177881747,
+      "cost_spend": 3124865.3664399344,
+      "cost_conversions": 212580921.25594366
+    },
+    {
+      "dark_weeks": 10,
+      "measure_weeks": 7,
+      "mde_pct": 15.971555840760859,
+      "attenuation": 0.09215727830405356,
+      "effect_pct": 23.5614503838237,
+      "power_ratio": 1.475213223979892,
+      "cost_spend": 3906081.708049918,
+      "cost_conversions": 265726151.56992957
+    },
+    {
+      "dark_weeks": 12,
+      "measure_weeks": 9,
+      "mde_pct": 14.87322922261406,
+      "attenuation": 0.07891828984720582,
+      "effect_pct": 23.90504488780927,
+      "power_ratio": 1.6072531748157792,
+      "cost_spend": 4687298.049659901,
+      "cost_conversions": 318871381.8839155
+    },
+    {
+      "dark_weeks": 16,
+      "measure_weeks": 13,
+      "mde_pct": 13.75167046401252,
+      "attenuation": 0.06033614593360849,
+      "effect_pct": 24.387311530898504,
+      "power_ratio": 1.7734072085801476,
+      "cost_spend": 6249730.732879869,
+      "cost_conversions": 425161842.5118873
+    }
+  ],
+  "dark_weeks": 10,
+  "burn_in_weeks": 3,
+  "measurement_weeks": 7,
+  "mde_pct": 15.971555840760859,
+  "expected_effect_pct": 23.5614503838237,
+  "power_ratio": 1.475213223979892,
+  "cost_spend": 3906081.708049918,
+  "cost_conversions": 265726151.56992957,
+  "lift_sd_pp": 5.700899523756682,
+  "lift_ci90_pp": 9.377145104889465,
+  "new_p_mean": 0.235614503838237,
+  "new_p_sd": 0.05700899523756682,
+  "prior_sd_shrink": 3.508218293737045,
+  "single_channel_geos_needed": {
+    "Channel0": 78,
+    "Channel1": 212,
+    "Channel2": 138,
+    "Channel3": 82
+  }
+}

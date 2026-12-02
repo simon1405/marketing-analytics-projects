@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+*.egg-info/
+*.pkl
+projects/multi-touch-attribution/data/raw/
+projects/landing-page-experiment/data/ab_data.csv
+.DS_Store
+Thumbs.db
